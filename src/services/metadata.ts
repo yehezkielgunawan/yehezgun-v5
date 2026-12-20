@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 
+export const siteOrigin = "https://yehezgun.com";
+
 type OGImageProps = {
 	title: string;
 	description: string;
 	slug?: string;
 	type?: "website" | "article";
+	index?: boolean;
 };
 
 const AVATAR_URL =
@@ -19,10 +22,14 @@ export const metadataContent = ({
 	description,
 	slug,
 	type = "website",
+	index = true,
 }: OGImageProps): Metadata => ({
+	metadataBase: new URL(siteOrigin),
+	alternates: index ? { canonical: `${siteOrigin}/${slug ?? ""}` } : null,
+	robots: index ? undefined : { index: false },
 	title,
 	description,
-	authors: [{ name: "Yehezkiel Gunawan", url: "https://yehezgun.com" }],
+	authors: [{ name: "Yehezkiel Gunawan", url: siteOrigin }],
 	category: "personal",
 	manifest: "/manifest.json",
 	icons: {
@@ -37,7 +44,7 @@ export const metadataContent = ({
 	openGraph: {
 		type,
 		siteName: "YehezGun",
-		url: `https://yehezgun.com${slug ? `/${slug}` : ""}`,
+		url: slug ? `${siteOrigin}/${slug}` : siteOrigin,
 		title,
 		description,
 		images: [

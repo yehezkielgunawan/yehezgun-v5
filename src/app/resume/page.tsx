@@ -1,3 +1,12 @@
+import { metadataContent } from "@/services/metadata";
+
+export const metadata = metadataContent({
+	title: "Résumé | Yehezkiel Gunawan",
+	description: "Yehezkiel Gunawan’s résumé.",
+	slug: "resume",
+	index: false,
+});
+
 const ResumePage = () => {
 	return (
 		<iframe

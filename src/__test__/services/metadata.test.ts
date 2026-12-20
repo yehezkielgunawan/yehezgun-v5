@@ -34,6 +34,20 @@ describe("Metadata Service", () => {
 	});
 
 	describe("metadataContent", () => {
+		it.each(["blog/example", "quick-notes/example"])(
+			"sets a self-canonical URL for %s",
+			(slug) => {
+				const metadata = metadataContent({
+					title: "Example",
+					description: "Example",
+					slug,
+				});
+				expect(metadata.alternates?.canonical).toBe(
+					`https://yehezgun.com/${slug}`,
+				);
+			},
+		);
+
 		it("should generate complete metadata with slug", () => {
 			const title = "Test Page";
 			const description = "Test Description";
@@ -72,6 +86,8 @@ describe("Metadata Service", () => {
 
 			// Check URL without slug
 			expect(metadata.openGraph?.url).toBe("https://yehezgun.com");
+			expect(metadata.alternates?.canonical).toBe("https://yehezgun.com/");
+			expect(metadata.metadataBase?.toString()).toBe("https://yehezgun.com/");
 		});
 	});
 });

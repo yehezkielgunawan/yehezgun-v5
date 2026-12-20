@@ -2,20 +2,29 @@ import Figure from "@/components/Figure";
 import GeneralWrapper from "@/components/GeneralWrapper";
 import ImageWithLightbox from "@/components/ImageWithLightbox";
 import TweetEmbed from "@/components/TweetEmbed";
+import { metadataContent } from "@/services/metadata";
+
+export const metadata = metadataContent({
+	title: "Article media playground",
+	description:
+		"Visual checks for article images, captions, and embedded posts.",
+	slug: "media-playground",
+	index: false,
+});
 
 export default function MediaPlaygroundPage() {
 	return (
 		<GeneralWrapper>
 			<div className="mx-auto max-w-3xl">
-				<header className="mb-10 border-base-content/15 border-b pb-8">
+				<header className="border-base-content/15 mb-10 border-b pb-8">
 					<div className="flex flex-wrap items-center gap-3">
 						<span className="badge badge-primary">Temporary QA page</span>
-						<span className="font-mono text-base-content/60 text-xs uppercase tracking-[0.18em]">
+						<span className="text-base-content/60 font-mono text-xs tracking-[0.18em] uppercase">
 							Media · 01
 						</span>
 					</div>
 					<h1 className="mt-5 mb-3">Article media playground</h1>
-					<p className="m-0 max-w-2xl text-base-content/70">
+					<p className="text-base-content/70 m-0 max-w-2xl">
 						Temporary visual checks for article images, figure captions,
 						click-to-zoom, and X post embeds. Try both site themes and open each
 						image with a click or keyboard activation.
@@ -24,7 +33,7 @@ export default function MediaPlaygroundPage() {
 
 				<section className="border-base-content/15 border-b py-8">
 					<div className="grid gap-3 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6">
-						<p className="m-0 font-mono text-base-content/55 text-xs uppercase tracking-[0.16em]">
+						<p className="text-base-content/55 m-0 font-mono text-xs tracking-[0.16em] uppercase">
 							01 / Figure
 						</p>
 						<div>
@@ -46,7 +55,7 @@ export default function MediaPlaygroundPage() {
 
 				<section className="border-base-content/15 border-b py-8">
 					<div className="grid gap-3 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6">
-						<p className="m-0 font-mono text-base-content/55 text-xs uppercase tracking-[0.16em]">
+						<p className="text-base-content/55 m-0 font-mono text-xs tracking-[0.16em] uppercase">
 							02 / Image
 						</p>
 						<div>
@@ -67,7 +76,7 @@ export default function MediaPlaygroundPage() {
 
 				<section className="py-8">
 					<div className="grid gap-3 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6">
-						<p className="m-0 font-mono text-base-content/55 text-xs uppercase tracking-[0.16em]">
+						<p className="text-base-content/55 m-0 font-mono text-xs tracking-[0.16em] uppercase">
 							03 / X post
 						</p>
 						<div>
