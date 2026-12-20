@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.0](https://github.com/yehezkielgunawan/yehezgun-v5/compare/v1.3.1...v1.4.0) (2026-12-20)
+
+
+### Features
+
+* **analytics:** replace Umami with Hez Track ([0e67322](https://github.com/yehezkielgunawan/yehezgun-v5/commit/0e673226d426bf2230bc65b6422bfce1428dbd5d))
+* **analytics:** replace Umami with Hez Track ([43cb186](https://github.com/yehezkielgunawan/yehezgun-v5/commit/43cb1866c4ddc20a2b75e84a533d46503992bf39))
+
 ## [1.3.1](https://github.com/yehezkielgunawan/yehezgun-v5/compare/v1.3.0...v1.3.1) (2026-11-27)
 
 
