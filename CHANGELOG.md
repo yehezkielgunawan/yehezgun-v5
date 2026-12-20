@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.5.0](https://github.com/yehezkielgunawan/yehezgun-v5/compare/v1.4.0...v1.5.0) (2026-12-20)
+
+
+### Features
+
+* add canonical URLs and sitemap, and improve image loading ([bf9c11e](https://github.com/yehezkielgunawan/yehezgun-v5/commit/bf9c11ee4f2b63f38e55bc8cbba4b47a49f78e65))
+* **seo:** publish public routes in sitemap.xml and advertise it in robots.txt ([3f1074f](https://github.com/yehezkielgunawan/yehezgun-v5/commit/3f1074f03f80a1cb3cdd4952d19e1470e1cc2249))
+* **seo:** set canonical URLs and exclude resume and media playground from indexing ([c68205d](https://github.com/yehezkielgunawan/yehezgun-v5/commit/c68205d2825558c1791da331629b5591c5c58cc7))
+
+
+### Performance
+
+* **images:** lazy-load cards and size responsive covers for the article grid ([749b5ed](https://github.com/yehezkielgunawan/yehezgun-v5/commit/749b5edd17da98cb0ece8e3a47c9ce1c27acc0b5))
+
 ## [1.4.0](https://github.com/yehezkielgunawan/yehezgun-v5/compare/v1.3.1...v1.4.0) (2026-12-20)
 
 
