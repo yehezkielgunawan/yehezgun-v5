@@ -43,6 +43,7 @@ describe("FeaturedProjectCard", () => {
 	it("renders project image with correct attributes", () => {
 		render(<FeaturedProjectCard {...mockProject} />);
 		const image = screen.getByAltText("Test Project");
+		expect(image).toHaveAttribute("sizes", expect.stringContaining("440px"));
 		expect(image).toBeInTheDocument();
 		expect(image).toHaveAttribute("src", "/test-image.jpg");
 	});

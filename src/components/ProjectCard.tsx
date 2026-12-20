@@ -22,7 +22,7 @@ const ProjectCard = (props: ProjectCardProps) => {
 			className="group no-underline transition duration-300 hover:-translate-y-0.5 hover:underline"
 			eventName={`Click Project: ${props.name}`}
 		>
-			<div className="flex h-full flex-col justify-between gap-4 rounded-lg border border-base-content p-2 md:p-4">
+			<div className="border-base-content flex h-full flex-col justify-between gap-4 rounded-lg border p-2 md:p-4">
 				<div className="flex items-center justify-between gap-2">
 					<h5 className="font-bold">{props.name}</h5>
 					<FaExternalLinkAlt size={12} />
@@ -35,8 +35,6 @@ const ProjectCard = (props: ProjectCardProps) => {
 						width={72}
 						height={72}
 						className="m-0"
-						priority={true}
-						blurDataURL="/stacks/light/nextjs.svg"
 					/>
 				</div>
 				<div className="flex items-center gap-4">
@@ -48,8 +46,6 @@ const ProjectCard = (props: ProjectCardProps) => {
 							width={32}
 							height={32}
 							className="m-0 aspect-square"
-							priority={true}
-							blurDataURL="/stacks/light/nextjs.svg"
 						/>
 					))}
 				</div>

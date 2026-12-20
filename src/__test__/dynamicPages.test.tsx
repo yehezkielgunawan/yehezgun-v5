@@ -6,9 +6,9 @@ import BlogPage, {
 	generateStaticParams as generateBlogStaticParams,
 } from "@/app/blog/[slug]/page";
 import QuickNotePage, {
-	dynamicParams as quickNoteDynamicParams,
 	generateMetadata as generateQuickNoteMetadata,
 	generateStaticParams as generateQuickNoteStaticParams,
+	dynamicParams as quickNoteDynamicParams,
 } from "@/app/quick-notes/[slug]/page";
 
 const mocks = vi.hoisted(() => ({
@@ -21,13 +21,6 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("next/navigation", () => ({
 	notFound: mocks.notFound,
-}));
-
-vi.mock("next/image", () => ({
-	default: ({ src, alt }: { src: string; alt: string }) => (
-		// biome-ignore lint/performance/noImgElement: Using img in test mock for next/image
-		<img src={src} alt={alt} />
-	),
 }));
 
 vi.mock("next/link", () => ({
@@ -141,6 +134,9 @@ describe("dynamic content routes", () => {
 		mocks.getQuickNoteBySlug.mockReturnValue(note);
 
 		render(await BlogPage({ params: Promise.resolve({ slug: "first-blog" }) }));
+		const cover = screen.getByAltText("First Blog cover image");
+		expect(cover).toHaveAttribute("loading", "eager");
+		expect(cover).toHaveAttribute("sizes", expect.stringContaining("896px"));
 		expect(
 			screen.getByRole("heading", { name: "First Blog" }),
 		).toBeInTheDocument();

@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import Image from "next/image";
 import Link from "next/link";
+import { cardImageSizes } from "@/constants/imageSizes";
 import { formatDate } from "@/services/formatDate";
 
 type BlogCardProps = {
@@ -15,15 +16,15 @@ const BlogCard = (blog: BlogCardProps) => {
 	return (
 		<Link
 			href={`/blog/${blog.slug}`}
-			className="group bg-base-200 no-underline transition duration-300 hover:-translate-y-0.5 hover:underline hover:shadow-md dark:hover:shadow-neutral-content"
+			className="group bg-base-200 dark:hover:shadow-neutral-content no-underline transition duration-300 hover:-translate-y-0.5 hover:underline hover:shadow-md"
 		>
-			<div className="h-full w-full rounded-lg border border-base-content">
+			<div className="border-base-content h-full w-full rounded-lg border">
 				<Image
 					alt="blog-cover"
 					src={blog.coverImg}
 					width={360}
 					height={240}
-					priority={true}
+						sizes={cardImageSizes}
 					className="m-0 aspect-video w-full rounded-t-lg object-cover"
 				/>
 				<div className="p-2">
