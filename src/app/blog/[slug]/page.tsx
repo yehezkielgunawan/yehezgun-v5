@@ -11,6 +11,7 @@ import { CustomTheme } from "@/components/CustomTheme";
 import GeneralWrapper from "@/components/GeneralWrapper";
 import MermaidWrapper from "@/components/MermaidWrapper";
 import ShareButtonFlex from "@/components/ShareButtonFlex";
+import { articleImageSizes } from "@/constants/imageSizes";
 import { blogList, getBlogBySlug } from "@/services/blogs";
 import { formatDate } from "@/services/formatDate";
 import { metadataContent } from "@/services/metadata";
@@ -53,6 +54,8 @@ const SingeBlogPage = async ({ params }: DetailBlogProps) => {
 				<Image
 					alt={`${blogData.title} cover image`}
 					src={blogData.coverImg}
+					loading="eager"
+					sizes={articleImageSizes}
 					width={500}
 					height={300}
 					className="aspect-video h-auto w-full rounded-lg object-cover"

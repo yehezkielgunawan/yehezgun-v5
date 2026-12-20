@@ -1,6 +1,7 @@
 import type { Project } from "content-collections";
 import Image from "next/image";
 import Link from "next/link";
+import { cardImageSizes } from "@/constants/imageSizes";
 
 const FeaturedProjectCard = (project: Project) => {
 	return (
@@ -17,11 +18,11 @@ const FeaturedProjectCard = (project: Project) => {
 						width={320}
 						height={320}
 						alt={project.name}
-						className="h-full w-full rounded-lg object-cover blur-none brightness-90 transition duration-300 hover:outline hover:outline-secondary hover:blur-none md:blur-[2px]"
-						priority={true}
+						className="hover:outline-secondary h-full w-full rounded-lg object-cover blur-none brightness-90 transition duration-300 hover:outline hover:blur-none md:blur-[2px]"
+						sizes={cardImageSizes}
 					/>
 
-					<figcaption className="absolute bottom-0 left-1/2 w-full -translate-x-1/2 text-center font-bold text-base-content">
+					<figcaption className="text-base-content absolute bottom-0 left-1/2 w-full -translate-x-1/2 text-center font-bold">
 						{project.name}
 					</figcaption>
 				</figure>
