@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { trackEvent } from "@/services/analytics";
 import { getShareButtons, type ShareButton } from "@/services/shareTargets";
 
 type ShareButtonFlexProps = {
@@ -12,6 +13,7 @@ const ShareButtonFlex = ({ title }: ShareButtonFlexProps) => {
 	const handleClick = async (btn: ShareButton) => {
 		if (typeof window === "undefined") return;
 
+		trackEvent(`Click Share Button: ${btn.name}`);
 		const currentUrl = window.location.href;
 		if (btn.isCopy) {
 			if (!navigator.clipboard) return;
@@ -39,7 +41,6 @@ const ShareButtonFlex = ({ title }: ShareButtonFlexProps) => {
 					key={btn.name}
 					className="btn btn-neutral btn-xs md:btn-sm flex items-center gap-2 rounded-lg"
 					onClick={() => handleClick(btn)}
-					data-umami-event={`Click Share Button: ${btn.name}`}
 				>
 					<btn.icon />
 					<span>

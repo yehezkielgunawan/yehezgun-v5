@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useTheme } from "next-themes";
 import { FaExternalLinkAlt } from "react-icons/fa";
+import TrackedLink from "@/components/TrackedLink";
 
 type ProjectCardProps = {
 	name: string;
@@ -16,11 +16,11 @@ type ProjectCardProps = {
 const ProjectCard = (props: ProjectCardProps) => {
 	const { theme } = useTheme();
 	return (
-		<Link
+		<TrackedLink
 			href={props.url}
 			target="_blank"
 			className="group no-underline transition duration-300 hover:-translate-y-0.5 hover:underline"
-			data-umami-event={`Click Project: ${props.name}`}
+			eventName={`Click Project: ${props.name}`}
 		>
 			<div className="flex h-full flex-col justify-between gap-4 rounded-lg border border-base-content p-2 md:p-4">
 				<div className="flex items-center justify-between gap-2">
@@ -54,7 +54,7 @@ const ProjectCard = (props: ProjectCardProps) => {
 					))}
 				</div>
 			</div>
-		</Link>
+		</TrackedLink>
 	);
 };
 

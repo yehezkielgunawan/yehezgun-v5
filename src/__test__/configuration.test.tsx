@@ -42,15 +42,10 @@ vi.mock("@/services/metadata", () => ({
 	}),
 }));
 
-vi.mock("@/constants/baseConst", () => ({
-	umamiId: undefined,
-	umamiURL: undefined,
-}));
-
 vi.mock("@/app/globals.css", () => ({}));
 
 describe("RootLayout configuration", () => {
-	it("does not render analytics when Umami is not configured", () => {
+	it("does not render analytics outside production", () => {
 		render(
 			<RootLayout>
 				<div>Test Content</div>
