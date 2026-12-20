@@ -4,7 +4,7 @@ This is the 5th iteration of my personal website.
 
 ## Requirements
 
-- Node.js 24 LTS
+- Node.js 26 LTS (see [`.nvmrc`](.nvmrc) for the exact version)
 - pnpm 11
 
 Install the required Node.js version with nvm, then enable the package manager declared by this repository:
