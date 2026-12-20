@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import FeaturedProjectCard from "@/components/FeaturedProjectCard";
 import GeneralWrapper from "@/components/GeneralWrapper";
+import TrackedLink from "@/components/TrackedLink";
 import { featuredProjects } from "@/services/projects";
 
 export default function Home() {
@@ -27,14 +28,14 @@ export default function Home() {
 						>
 							About Me
 						</Link>
-						<Link
+						<TrackedLink
 							href="/resume"
 							className="btn link-hover rounded-lg bg-base-300 font-bold"
-							data-umami-event="Click Resume Button"
+							eventName="Click Resume Button"
 							target="_blank"
 						>
 							Resume
-						</Link>
+						</TrackedLink>
 					</div>
 				</div>
 				<Image

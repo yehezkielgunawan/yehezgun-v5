@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import RootLayout from "@/app/layout";
 
 // Mock the dependencies
@@ -29,14 +29,13 @@ vi.mock("@/services/metadata", () => ({
 	}),
 }));
 
-vi.mock("@/constants/baseConst", () => ({
-	umamiId: "mocked-umami-id",
-	umamiURL: "https://mocked-umami-url.com",
-}));
-
 vi.mock("./globals.css", () => ({}));
 
 describe("RootLayout", () => {
+	afterEach(() => {
+		vi.unstubAllEnvs();
+	});
+
 	it("renders its children properly", () => {
 		const testContent = <div data-testid="test-child">Test Content</div>;
 
@@ -48,7 +47,8 @@ describe("RootLayout", () => {
 		expect(getByTestId("theme-provider-mock")).toBeInTheDocument();
 	});
 
-	it("renders the script component with umami props", () => {
+	it("loads Hez Track once in production", () => {
+		vi.stubEnv("NODE_ENV", "production");
 		const { getByTestId } = render(
 			<RootLayout>
 				<div>Test Content</div>
@@ -57,10 +57,13 @@ describe("RootLayout", () => {
 
 		const scriptElement = getByTestId("next-script-mock");
 		expect(scriptElement).toBeInTheDocument();
-		expect(scriptElement).toHaveAttribute("data-website-id", "mocked-umami-id");
+		expect(scriptElement).toHaveAttribute(
+			"data-site",
+			"7b24c3e9-e063-47f6-a13b-675c3b024c5a",
+		);
 		expect(scriptElement).toHaveAttribute(
 			"src",
-			"https://mocked-umami-url.com",
+			"https://hez-track.yehezgun.com/tracker.js",
 		);
 		expect(scriptElement).toHaveAttribute("defer");
 	});

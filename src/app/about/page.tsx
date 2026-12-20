@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ExperienceCard from "@/components/ExperienceCard";
 import GeneralWrapper from "@/components/GeneralWrapper";
+import TrackedLink from "@/components/TrackedLink";
 import { codingChallengeAccounts, socialMedias } from "@/constants/socialMedia";
 import { experienceList } from "@/services/experiences";
 import { metadataContent } from "@/services/metadata";
@@ -46,16 +47,16 @@ const About = () => {
 					{socialMedias.map((socialMedia) => {
 						const Icon = socialMedia.icon;
 						return (
-							<Link
+							<TrackedLink
 								key={socialMedia.name}
 								href={socialMedia.url}
 								data-tip={socialMedia.name}
 								className="tooltip"
 								target="_blank"
-								data-umami-event={`Click Social Media: ${socialMedia.name}`}
+								eventName={`Click Social Media: ${socialMedia.name}`}
 							>
 								<Icon size={24} className="aspect-square" />
-							</Link>
+							</TrackedLink>
 						);
 					})}
 				</div>
