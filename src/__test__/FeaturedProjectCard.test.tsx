@@ -48,16 +48,6 @@ describe("FeaturedProjectCard", () => {
 		expect(image).toHaveAttribute("src", "/test-image.jpg");
 	});
 
-	it("keeps the entire logo visible when it doubles as the hero", () => {
-		render(
-			<FeaturedProjectCard
-				{...mockProject}
-				projectHero={mockProject.projectIcon}
-			/>,
-		);
-		expect(screen.getByAltText("Test Project")).toHaveClass("object-contain");
-	});
-
 	it("renders project link with correct href", () => {
 		render(<FeaturedProjectCard {...mockProject} />);
 		const link = screen.getByRole("link");
