@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.6.0](https://github.com/yehezkielgunawan/yehezgun-v5/compare/v1.5.0...v1.6.0) (2026-12-30)
+
+
+### Features
+
+* **projects:** feature Hez Track and Lumina with uncropped logos ([df20881](https://github.com/yehezkielgunawan/yehezgun-v5/commit/df20881acf46fa75b2522bf5598ab9fd39df4c2c))
+* **seo:** describe portfolio sections and credit the author in article titles ([403f484](https://github.com/yehezkielgunawan/yehezgun-v5/commit/403f484ebe134a7249b9d846a1a0c8d32b4174f2))
+* **seo:** link author, website, articles and breadcrumbs with JSON-LD ([e26f738](https://github.com/yehezkielgunawan/yehezgun-v5/commit/e26f7385a18caa241616109a0dcc23bd4659f16d))
+
+
+### Fixes and Updates
+
+* **a11y:** align card headings and mark up publication dates as time ([db5b976](https://github.com/yehezkielgunawan/yehezgun-v5/commit/db5b976543ef637bae1cac20f0e963a9f59b7b30))
+* **projects:** list Hez Track and Lumina under Other Projects only ([2e36efc](https://github.com/yehezkielgunawan/yehezgun-v5/commit/2e36efcd0aa851270990038de8b89fbac081669d))
+
 ## [1.5.0](https://github.com/yehezkielgunawan/yehezgun-v5/compare/v1.4.0...v1.5.0) (2026-12-20)
 
 
