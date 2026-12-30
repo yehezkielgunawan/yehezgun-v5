@@ -186,6 +186,7 @@ describe("dynamic content routes", () => {
 		expect(
 			screen.getByRole("heading", { name: "First Note" }),
 		).toBeInTheDocument();
+		expect(screen.getAllByRole("heading")).toHaveLength(2);
 	});
 
 	it("returns a 404 signal for unknown blog and quick-note slugs", async () => {

@@ -25,6 +25,9 @@ it("keeps blog covers responsive and defers card images", () => {
 		</>,
 	);
 	const images = screen.getAllByRole("img");
+	expect(
+		screen.getAllByRole("heading").map((heading) => heading.tagName),
+	).toEqual(["H2", "H3"]);
 	expect(images).toHaveLength(3);
 	for (const image of images) expect(image).toHaveAttribute("loading", "lazy");
 	expect(screen.getByAltText("blog-cover")).toHaveAttribute(

@@ -24,7 +24,7 @@ const ProjectCard = (props: ProjectCardProps) => {
 		>
 			<div className="border-base-content flex h-full flex-col justify-between gap-4 rounded-lg border p-2 md:p-4">
 				<div className="flex items-center justify-between gap-2">
-					<h5 className="font-bold">{props.name}</h5>
+					<h3 className="m-0 text-base font-bold">{props.name}</h3>
 					<FaExternalLinkAlt size={12} />
 				</div>
 				<div className="flex items-center justify-between gap-6">

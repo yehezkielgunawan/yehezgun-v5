@@ -57,7 +57,7 @@ const SingleNotePage = async ({ params }: DetailQuickNoteProps) => {
 			<section className="flex flex-wrap items-end justify-between gap-4">
 				<div>
 					<h1>{noteData.title}</h1>
-					<h3>{noteData.subtitle}</h3>
+					<p className="text-xl font-semibold">{noteData.subtitle}</p>
 				</div>
 				<ShareButtonFlex title={noteData.title} />
 			</section>

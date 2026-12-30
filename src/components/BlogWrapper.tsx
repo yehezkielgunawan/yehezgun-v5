@@ -40,7 +40,7 @@ const BlogWrapper = ({ blogList, categoryList }: BlogWrapperProps) => {
 				onChange={handleChangeSearch}
 			/>
 			<div className="mt-4 flex flex-wrap items-center gap-4">
-				<h4 className="m-0">Category: </h4>
+				<span className="font-semibold">Category: </span>
 				<div className="flex flex-wrap items-center gap-2">
 					{categoryList.map((category) => (
 						<button
