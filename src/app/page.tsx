@@ -2,12 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import FeaturedProjectCard from "@/components/FeaturedProjectCard";
 import GeneralWrapper from "@/components/GeneralWrapper";
+import JsonLd from "@/components/JsonLd";
 import TrackedLink from "@/components/TrackedLink";
 import { featuredProjects } from "@/services/projects";
+import { homeGraph } from "@/services/structuredData";
 
 export default function Home() {
 	return (
 		<GeneralWrapper>
+			<JsonLd graph={homeGraph} />
 			<section className="flex flex-wrap-reverse items-center justify-center gap-12 md:flex-nowrap md:justify-between">
 				<div className="space-y-4">
 					<h1>Hello! I'm Yehez 🙌</h1>

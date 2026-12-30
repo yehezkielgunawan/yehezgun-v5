@@ -43,10 +43,6 @@ vi.mock("@/services/quickNotes", () => ({
 	getQuickNoteBySlug: mocks.getQuickNoteBySlug,
 }));
 
-vi.mock("@/services/metadata", () => ({
-	metadataContent: (metadata: unknown) => metadata,
-}));
-
 vi.mock("@/components/ClientGiscus", () => ({
 	default: () => null,
 }));
@@ -108,10 +104,10 @@ describe("dynamic content routes", () => {
 				params: Promise.resolve({ slug: "first-blog" }),
 			}),
 		).resolves.toMatchObject({
-			title: "First Blog",
+			title: "First Blog – Yehezkiel Gunawan",
 			description: "A blog summary",
-			slug: "blog/first-blog",
-			type: "article",
+			alternates: { canonical: "https://yehezgun.com/blog/first-blog" },
+			openGraph: { type: "article", title: "First Blog" },
 		});
 	});
 
@@ -123,10 +119,53 @@ describe("dynamic content routes", () => {
 				params: Promise.resolve({ slug: "first-note" }),
 			}),
 		).resolves.toMatchObject({
-			title: "Quick Notes: First Note",
+			title: "First Note – Yehezkiel Gunawan",
 			description: "A note subtitle",
-			slug: "quick-notes/first-note",
+			alternates: { canonical: "https://yehezgun.com/quick-notes/first-note" },
+			openGraph: { type: "article", title: "First Note" },
 		});
+	});
+
+	it("publishes canonical article data and ordered breadcrumbs without injecting HTML", async () => {
+		const title = "Intro </script><b>example</b>";
+		mocks.getBlogBySlug.mockReturnValue({ ...blog, title });
+		const { container, rerender } = render(
+			await BlogPage({ params: Promise.resolve({ slug: "first-blog" }) }),
+		);
+		const graph = () =>
+			JSON.parse(
+				container.querySelector('script[type="application/ld+json"]')
+					?.textContent ?? "{}",
+			)["@graph"];
+		expect(container.querySelector("b")).toBeNull();
+		const [post, breadcrumbs] = graph();
+		expect(post).toMatchObject({
+			"@type": "BlogPosting",
+			headline: title,
+			datePublished: "2026-01-01",
+			image: "https://yehezgun.com/cover.png",
+			author: { "@id": "https://yehezgun.com/about#person" },
+			url: "https://yehezgun.com/blog/first-blog",
+		});
+		expect(breadcrumbs).toMatchObject({
+			"@type": "BreadcrumbList",
+			itemListElement: [
+				{ position: 1, item: "https://yehezgun.com/" },
+				{ position: 2, item: "https://yehezgun.com/blog" },
+				{ position: 3, item: post.url, name: title },
+			],
+		});
+		mocks.getQuickNoteBySlug.mockReturnValue(note);
+		rerender(
+			await QuickNotePage({ params: Promise.resolve({ slug: "first-note" }) }),
+		);
+		expect(graph()[0]).toMatchObject({
+			"@type": "BlogPosting",
+			description: note.subtitle,
+			url: "https://yehezgun.com/quick-notes/first-note",
+		});
+		expect(graph()[0]).not.toHaveProperty("image");
+		expect(graph()[1].itemListElement[1].name).toBe("Quick Notes");
 	});
 
 	it("renders a known blog and quick note", async () => {
@@ -147,6 +186,7 @@ describe("dynamic content routes", () => {
 		expect(
 			screen.getByRole("heading", { name: "First Note" }),
 		).toBeInTheDocument();
+		expect(screen.getAllByRole("heading")).toHaveLength(2);
 	});
 
 	it("returns a 404 signal for unknown blog and quick-note slugs", async () => {

@@ -15,7 +15,7 @@ const QuickNotesCard = (til: QuickNotesProps) => {
 		>
 			<div className="flex h-full w-full flex-col items-start justify-between rounded-lg p-2">
 				<div className="space-y-2">
-					<h5 className="font-semibold">{til.title}</h5>
+					<h2 className="m-0 text-base font-semibold">{til.title}</h2>
 					<p className="text-sm">{til.subtitle}</p>
 				</div>
 				<div className="flex items-center gap-2">

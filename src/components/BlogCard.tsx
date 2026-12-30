@@ -1,4 +1,3 @@
-import clsx from "clsx";
 import Image from "next/image";
 import Link from "next/link";
 import { cardImageSizes } from "@/constants/imageSizes";
@@ -24,15 +23,15 @@ const BlogCard = (blog: BlogCardProps) => {
 					src={blog.coverImg}
 					width={360}
 					height={240}
-						sizes={cardImageSizes}
+					sizes={cardImageSizes}
 					className="m-0 aspect-video w-full rounded-t-lg object-cover"
 				/>
 				<div className="p-2">
 					<div className="flex items-center gap-2">
-						<h5>{formatDate(blog.date)}</h5>
-						<h5 className={clsx("badge badge-accent")}>{blog.category}</h5>
+						<time dateTime={blog.date}>{formatDate(blog.date)}</time>
+						<span className="badge badge-accent">{blog.category}</span>
 					</div>
-					<h4 className="m-0 mt-2">{blog.title}</h4>
+					<h2 className="m-0 mt-2 text-base font-semibold">{blog.title}</h2>
 				</div>
 			</div>
 		</Link>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const siteOrigin = "https://yehezgun.com";
+export const authorName = "Yehezkiel Gunawan";
 
 type OGImageProps = {
 	title: string;
@@ -27,9 +28,9 @@ export const metadataContent = ({
 	metadataBase: new URL(siteOrigin),
 	alternates: index ? { canonical: `${siteOrigin}/${slug ?? ""}` } : null,
 	robots: index ? undefined : { index: false },
-	title,
+	title: type === "article" ? `${title} – ${authorName}` : title,
 	description,
-	authors: [{ name: "Yehezkiel Gunawan", url: siteOrigin }],
+	authors: [{ name: authorName, url: siteOrigin }],
 	category: "personal",
 	manifest: "/manifest.json",
 	icons: {

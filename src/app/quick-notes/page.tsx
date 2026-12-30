@@ -5,8 +5,9 @@ import { metadataContent } from "@/services/metadata";
 import { quickNotesList } from "@/services/quickNotes";
 
 export const metadata: Metadata = metadataContent({
-	title: "Quick Notes",
-	description: "A quick notes from what I've figured out.",
+	title: "Developer Notes & Tips – Yehezkiel Gunawan",
+	description:
+		"Short developer notes from Yehezkiel Gunawan on React, TypeScript, GitHub Actions, and the tools he uses to build web apps.",
 	slug: "quick-notes",
 });
 

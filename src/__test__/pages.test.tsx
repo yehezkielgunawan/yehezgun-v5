@@ -182,6 +182,33 @@ describe("Home Page", () => {
 	});
 });
 
+it("links the website and profile to the same public identity", () => {
+	const { container, rerender } = render(<Home />);
+	const graph = () =>
+		JSON.parse(
+			container.querySelector('script[type="application/ld+json"]')
+				?.textContent ?? "{}",
+		)["@graph"];
+	const [person, site] = graph();
+	expect(person).toMatchObject({
+		"@type": "Person",
+		"@id": "https://yehezgun.com/about#person",
+		name: "Yehezkiel Gunawan",
+	});
+	expect(person.sameAs).toContain("https://github.com/yehezkielgunawan");
+	expect(person.sameAs.every((url: string) => url.startsWith("https://"))).toBe(
+		true,
+	);
+	expect(site).toMatchObject({
+		"@type": "WebSite",
+		author: { "@id": person["@id"] },
+	});
+	rerender(<About />);
+	expect(graph()).toContainEqual(
+		expect.objectContaining({ "@type": "ProfilePage", mainEntity: person }),
+	);
+});
+
 describe("Project Page", () => {
 	it("renders the main heading", () => {
 		render(<ProjectPage />);

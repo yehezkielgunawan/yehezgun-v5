@@ -1,4 +1,3 @@
-import clsx from "clsx";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,12 +8,14 @@ import ClientGiscus from "@/components/ClientGiscus";
 import ClientMDXContent from "@/components/ClientMDXContent";
 import { CustomTheme } from "@/components/CustomTheme";
 import GeneralWrapper from "@/components/GeneralWrapper";
+import JsonLd from "@/components/JsonLd";
 import MermaidWrapper from "@/components/MermaidWrapper";
 import ShareButtonFlex from "@/components/ShareButtonFlex";
 import { articleImageSizes } from "@/constants/imageSizes";
 import { blogList, getBlogBySlug } from "@/services/blogs";
 import { formatDate } from "@/services/formatDate";
 import { metadataContent } from "@/services/metadata";
+import { articleGraph } from "@/services/structuredData";
 
 type DetailBlogProps = {
 	params: Promise<{
@@ -50,6 +51,16 @@ const SingeBlogPage = async ({ params }: DetailBlogProps) => {
 	if (!blogData) notFound();
 	return (
 		<GeneralWrapper>
+			<JsonLd
+				graph={articleGraph({
+					section: "blog",
+					slug,
+					title: blogData.title,
+					description: blogData.summary,
+					date: blogData.date,
+					coverImg: blogData.coverImg,
+				})}
+			/>
 			<section>
 				<Image
 					alt={`${blogData.title} cover image`}
@@ -63,10 +74,12 @@ const SingeBlogPage = async ({ params }: DetailBlogProps) => {
 				<h1>{blogData.title}</h1>
 				<div className="flex flex-wrap items-center justify-between gap-4">
 					<div className="flex items-center gap-4">
-						<h4 className="m-0">Published Date: {formatDate(blogData.date)}</h4>
-						<h5 className={clsx("badge badge-neutral shadow-sm")}>
+						<time className="font-semibold" dateTime={blogData.date}>
+							Published Date: {formatDate(blogData.date)}
+						</time>
+						<span className="badge badge-neutral shadow-sm">
 							{blogData.category}
-						</h5>
+						</span>
 					</div>
 					<ShareButtonFlex title={blogData.title} />
 				</div>

@@ -10,7 +10,7 @@ type ExperienceCardProps = {
 const ExperienceCard = (props: ExperienceCardProps) => {
 	return (
 		<div className="space-y-1 rounded-lg bg-base-200 p-2">
-			<h5 className="m-0 font-semibold">{props.company}</h5>
+			<h3 className="m-0 text-base font-semibold">{props.company}</h3>
 			<p className="m-0">{props.role}</p>
 			<p className="m-0 font-semibold text-sm italic">
 				{formatDate(props.startDate, {

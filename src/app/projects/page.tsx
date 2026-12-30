@@ -5,8 +5,9 @@ import { metadataContent } from "@/services/metadata";
 import { featuredProjects, nonFeaturedProjects } from "@/services/projects";
 
 export const metadata: Metadata = metadataContent({
-	title: "Projects",
-	description: "A showcase of some of the projects I have worked on.",
+	title: "Projects & Open Source – Yehezkiel Gunawan",
+	description:
+		"Explore Yehezkiel Gunawan’s projects, from Hez Track’s self-hosted analytics and Lumina’s 3D lighting simulator to web apps for OLX Indonesia and Bobobox.",
 	slug: "projects",
 });
 
