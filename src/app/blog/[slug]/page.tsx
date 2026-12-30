@@ -9,12 +9,14 @@ import ClientGiscus from "@/components/ClientGiscus";
 import ClientMDXContent from "@/components/ClientMDXContent";
 import { CustomTheme } from "@/components/CustomTheme";
 import GeneralWrapper from "@/components/GeneralWrapper";
+import JsonLd from "@/components/JsonLd";
 import MermaidWrapper from "@/components/MermaidWrapper";
 import ShareButtonFlex from "@/components/ShareButtonFlex";
 import { articleImageSizes } from "@/constants/imageSizes";
 import { blogList, getBlogBySlug } from "@/services/blogs";
 import { formatDate } from "@/services/formatDate";
 import { metadataContent } from "@/services/metadata";
+import { articleGraph } from "@/services/structuredData";
 
 type DetailBlogProps = {
 	params: Promise<{
@@ -50,6 +52,16 @@ const SingeBlogPage = async ({ params }: DetailBlogProps) => {
 	if (!blogData) notFound();
 	return (
 		<GeneralWrapper>
+			<JsonLd
+				graph={articleGraph({
+					section: "blog",
+					slug,
+					title: blogData.title,
+					description: blogData.summary,
+					date: blogData.date,
+					coverImg: blogData.coverImg,
+				})}
+			/>
 			<section>
 				<Image
 					alt={`${blogData.title} cover image`}

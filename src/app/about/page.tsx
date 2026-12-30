@@ -3,10 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import ExperienceCard from "@/components/ExperienceCard";
 import GeneralWrapper from "@/components/GeneralWrapper";
+import JsonLd from "@/components/JsonLd";
 import TrackedLink from "@/components/TrackedLink";
 import { codingChallengeAccounts, socialMedias } from "@/constants/socialMedia";
 import { experienceList } from "@/services/experiences";
 import { metadataContent } from "@/services/metadata";
+import { profileGraph } from "@/services/structuredData";
 
 export const metadata: Metadata = metadataContent({
 	title: "About Yehezkiel Gunawan – Frontend Engineer",
@@ -18,6 +20,7 @@ export const metadata: Metadata = metadataContent({
 const About = () => {
 	return (
 		<GeneralWrapper>
+			<JsonLd graph={profileGraph} />
 			<h1>✋Hello There!</h1>
 			<section className="mt-8 flex flex-wrap-reverse justify-between gap-4 md:flex-nowrap">
 				<p className="text-base">

@@ -126,6 +126,48 @@ describe("dynamic content routes", () => {
 		});
 	});
 
+	it("publishes canonical article data and ordered breadcrumbs without injecting HTML", async () => {
+		const title = "Intro </script><b>example</b>";
+		mocks.getBlogBySlug.mockReturnValue({ ...blog, title });
+		const { container, rerender } = render(
+			await BlogPage({ params: Promise.resolve({ slug: "first-blog" }) }),
+		);
+		const graph = () =>
+			JSON.parse(
+				container.querySelector('script[type="application/ld+json"]')
+					?.textContent ?? "{}",
+			)["@graph"];
+		expect(container.querySelector("b")).toBeNull();
+		const [post, breadcrumbs] = graph();
+		expect(post).toMatchObject({
+			"@type": "BlogPosting",
+			headline: title,
+			datePublished: "2026-01-01",
+			image: "https://yehezgun.com/cover.png",
+			author: { "@id": "https://yehezgun.com/about#person" },
+			url: "https://yehezgun.com/blog/first-blog",
+		});
+		expect(breadcrumbs).toMatchObject({
+			"@type": "BreadcrumbList",
+			itemListElement: [
+				{ position: 1, item: "https://yehezgun.com/" },
+				{ position: 2, item: "https://yehezgun.com/blog" },
+				{ position: 3, item: post.url, name: title },
+			],
+		});
+		mocks.getQuickNoteBySlug.mockReturnValue(note);
+		rerender(
+			await QuickNotePage({ params: Promise.resolve({ slug: "first-note" }) }),
+		);
+		expect(graph()[0]).toMatchObject({
+			"@type": "BlogPosting",
+			description: note.subtitle,
+			url: "https://yehezgun.com/quick-notes/first-note",
+		});
+		expect(graph()[0]).not.toHaveProperty("image");
+		expect(graph()[1].itemListElement[1].name).toBe("Quick Notes");
+	});
+
 	it("renders a known blog and quick note", async () => {
 		mocks.getBlogBySlug.mockReturnValue(blog);
 		mocks.getQuickNoteBySlug.mockReturnValue(note);
