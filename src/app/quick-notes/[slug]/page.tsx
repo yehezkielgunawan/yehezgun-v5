@@ -30,7 +30,8 @@ export async function generateMetadata({
 	if (!detailNoteData) notFound();
 
 	return metadataContent({
-		title: `Quick Notes: ${detailNoteData.title}`,
+		title: detailNoteData.title,
+		type: "article",
 		description: detailNoteData.subtitle,
 		slug: `quick-notes/${slug}`,
 	});

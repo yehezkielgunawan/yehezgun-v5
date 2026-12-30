@@ -8,9 +8,9 @@ import { metadataContent } from "@/services/metadata";
 const inter = Plus_Jakarta_Sans({ subsets: ["latin"] });
 
 export const metadata: Metadata = metadataContent({
-	title: "Yehezkiel Gunawan",
+	title: "Yehezkiel Gunawan – Frontend Engineer & Product Builder",
 	description:
-		"A personal website by Yehezkiel Gunawan. A showcase about my projects, thoughts, and experiences.",
+		"I'm Yehezkiel Gunawan, a frontend engineer working with React, TypeScript, and Next.js. Explore my projects and read what I learned building them.",
 });
 
 export default function RootLayout({

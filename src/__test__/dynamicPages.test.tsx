@@ -43,10 +43,6 @@ vi.mock("@/services/quickNotes", () => ({
 	getQuickNoteBySlug: mocks.getQuickNoteBySlug,
 }));
 
-vi.mock("@/services/metadata", () => ({
-	metadataContent: (metadata: unknown) => metadata,
-}));
-
 vi.mock("@/components/ClientGiscus", () => ({
 	default: () => null,
 }));
@@ -108,10 +104,10 @@ describe("dynamic content routes", () => {
 				params: Promise.resolve({ slug: "first-blog" }),
 			}),
 		).resolves.toMatchObject({
-			title: "First Blog",
+			title: "First Blog – Yehezkiel Gunawan",
 			description: "A blog summary",
-			slug: "blog/first-blog",
-			type: "article",
+			alternates: { canonical: "https://yehezgun.com/blog/first-blog" },
+			openGraph: { type: "article", title: "First Blog" },
 		});
 	});
 
@@ -123,9 +119,10 @@ describe("dynamic content routes", () => {
 				params: Promise.resolve({ slug: "first-note" }),
 			}),
 		).resolves.toMatchObject({
-			title: "Quick Notes: First Note",
+			title: "First Note – Yehezkiel Gunawan",
 			description: "A note subtitle",
-			slug: "quick-notes/first-note",
+			alternates: { canonical: "https://yehezgun.com/quick-notes/first-note" },
+			openGraph: { type: "article", title: "First Note" },
 		});
 	});
 

@@ -9,8 +9,9 @@ import { experienceList } from "@/services/experiences";
 import { metadataContent } from "@/services/metadata";
 
 export const metadata: Metadata = metadataContent({
-	title: "About",
-	description: "A little bit about me.",
+	title: "About Yehezkiel Gunawan – Frontend Engineer",
+	description:
+		"Get to know Yehezkiel Gunawan, his work as a frontend engineer, and where to find his code and professional profiles.",
 	slug: "about",
 });
 
