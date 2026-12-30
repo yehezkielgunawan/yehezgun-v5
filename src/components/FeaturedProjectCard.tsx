@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import type { Project } from "content-collections";
 import Image from "next/image";
 import Link from "next/link";
@@ -18,7 +19,12 @@ const FeaturedProjectCard = (project: Project) => {
 						width={320}
 						height={320}
 						alt={project.name}
-						className="hover:outline-secondary h-full w-full rounded-lg object-cover blur-none brightness-90 transition duration-300 hover:outline hover:blur-none md:blur-[2px]"
+						className={clsx(
+							"hover:outline-secondary h-full w-full rounded-lg blur-none brightness-90 transition duration-300 hover:outline hover:blur-none md:blur-[2px]",
+							project.projectHero === project.projectIcon
+								? "bg-base-200 object-contain p-8"
+								: "object-cover",
+						)}
 						sizes={cardImageSizes}
 					/>
 
