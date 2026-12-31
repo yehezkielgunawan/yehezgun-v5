@@ -2,8 +2,10 @@ import { defineCollection, defineConfig } from "@content-collections/core";
 import { z } from "zod";
 import {
 	articleDatesSchema,
+	articleTagsSchema,
 	contentDateSchema,
 	externalUrlSchema,
+	relatedPathsSchema,
 } from "./src/services/contentValidation";
 
 /**
@@ -64,6 +66,8 @@ const blogs = defineCollection({
 		summary: z.string(),
 		coverImg: z.string(),
 		category: z.string(),
+		tags: articleTagsSchema.default([]),
+		related: relatedPathsSchema.optional(),
 		content: z.string(),
 	}),
 	transform: (document) => {
@@ -79,7 +83,8 @@ const quickNotes = defineCollection({
 	schema: articleDatesSchema.safeExtend({
 		title: z.string(),
 		subtitle: z.string(),
-		tags: z.array(z.string()),
+		tags: articleTagsSchema,
+		related: relatedPathsSchema.optional(),
 		content: z.string(),
 	}),
 	transform: (document) => {

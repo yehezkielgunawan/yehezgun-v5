@@ -198,6 +198,36 @@ describe("dynamic content routes", () => {
 		},
 	);
 
+	it("cross-links related posts and notes and hides empty recommendations", async () => {
+		mocks.getBlogBySlug.mockReturnValue(blog);
+		mocks.getQuickNoteBySlug.mockReturnValue(note);
+		const { rerender } = render(
+			await BlogPage({ params: Promise.resolve({ slug: "test-blog-1" }) }),
+		);
+		expect(
+			screen.getByRole("heading", { name: "Related reading" }),
+		).toBeInTheDocument();
+		expect(screen.getByRole("link", { name: "Quick Note 1" })).toHaveAttribute(
+			"href",
+			"/quick-notes/quick-note-1",
+		);
+		rerender(
+			await QuickNotePage({
+				params: Promise.resolve({ slug: "quick-note-1" }),
+			}),
+		);
+		expect(screen.getByRole("link", { name: "Test Blog 1" })).toHaveAttribute(
+			"href",
+			"/blog/test-blog-1",
+		);
+		rerender(
+			await BlogPage({ params: Promise.resolve({ slug: "test-blog-2" }) }),
+		);
+		expect(
+			screen.queryByRole("heading", { name: "Related reading" }),
+		).toBeNull();
+	});
+
 	it("renders a known blog and quick note", async () => {
 		mocks.getBlogBySlug.mockReturnValue(blog);
 		mocks.getQuickNoteBySlug.mockReturnValue(note);

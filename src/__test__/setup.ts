@@ -65,8 +65,9 @@ export const mockProjects = [
 export const mockBlogs = [
 	{
 		title: "Test Blog 1",
+		tags: ["react"],
 		updatedAt: "2023-04-07",
-		summary: "Test summary 1",
+		summary: "React & TypeScript <tips>",
 		coverImg: "/test-cover-1.jpg",
 		date: "2023-01-01",
 		category: "Development",
@@ -74,6 +75,7 @@ export const mockBlogs = [
 	},
 	{
 		title: "Test Blog 2",
+		tags: ["testing"],
 		summary: "Test summary 2",
 		coverImg: "/test-cover-2.jpg",
 		date: "2023-02-01",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const siteOrigin = "https://yehezgun.com";
+export const feedUrl = `${siteOrigin}/feed.xml`;
 export const authorName = "Yehezkiel Gunawan";
 
 type OGImageProps = {
@@ -30,7 +31,12 @@ export const metadataContent = ({
 	index = true,
 }: OGImageProps): Metadata => ({
 	metadataBase: new URL(siteOrigin),
-	alternates: index ? { canonical: `${siteOrigin}/${slug ?? ""}` } : null,
+	alternates: index
+		? {
+				canonical: `${siteOrigin}/${slug ?? ""}`,
+				types: { "application/rss+xml": feedUrl },
+			}
+		: null,
 	robots: index ? undefined : { index: false },
 	title: type === "article" ? `${title} – ${authorName}` : title,
 	description,

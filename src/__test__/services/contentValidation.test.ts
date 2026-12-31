@@ -1,11 +1,27 @@
 import { describe, expect, it } from "vitest";
 import {
 	articleDatesSchema,
+	articleTagsSchema,
+	relatedPathsSchema,
 	contentDateSchema,
 	externalUrlSchema,
 } from "@/services/contentValidation";
 
 describe("content validation", () => {
+	it("normalizes article tags and limits related links to content paths", () => {
+		expect(articleTagsSchema.parse([" React ", "NextJS"])).toEqual([
+			"react",
+			"nextjs",
+		]);
+		expect(articleTagsSchema.safeParse(["  "]).success).toBe(false);
+		expect(
+			relatedPathsSchema.parse(["/blog/rust", "/quick-notes/setup"]),
+		).toHaveLength(2);
+		expect(relatedPathsSchema.safeParse(["https://example.com"]).success).toBe(
+			false,
+		);
+		expect(relatedPathsSchema.safeParse(["/projects"]).success).toBe(false);
+	});
 	it("accepts only valid update dates on or after publication", () => {
 		const date = "2026-03-16";
 		expect(articleDatesSchema.safeParse({ date }).success).toBe(true);
