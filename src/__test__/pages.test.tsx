@@ -145,6 +145,13 @@ vi.mock("@/services/formatDate", () => ({
 }));
 
 describe("Home Page", () => {
+	it("links to the RSS feed from the footer", () => {
+		const { container } = render(<Home />);
+		expect(
+			container.querySelector('footer a[href="/feed.xml"]'),
+		).toHaveTextContent("RSS");
+	});
+
 	it("lists recent writing by publication date with links to both archives", () => {
 		render(<Home />);
 		for (const [name, path, latest] of [

@@ -19,6 +19,9 @@ const Footer = () => {
 							{menu.title}
 						</Link>
 					))}
+					<a href="/feed.xml" className="link link-hover font-semibold">
+						RSS feed
+					</a>
 				</nav>
 				<a
 					href="https://yehezgun.com"
