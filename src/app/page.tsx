@@ -4,8 +4,10 @@ import FeaturedProjectCard from "@/components/FeaturedProjectCard";
 import GeneralWrapper from "@/components/GeneralWrapper";
 import JsonLd from "@/components/JsonLd";
 import TrackedLink from "@/components/TrackedLink";
+import WritingList from "@/components/WritingList";
 import { featuredProjects } from "@/services/projects";
 import { homeGraph } from "@/services/structuredData";
+import { writing } from "@/services/writing";
 
 export default function Home() {
 	return (
@@ -59,6 +61,20 @@ export default function Home() {
 					))}
 				</div>
 			</section>
+			<WritingList
+				title="Latest Articles"
+				archive="/blog"
+				entries={writing
+					.filter(({ path }) => path.startsWith("/blog/"))
+					.slice(0, 3)}
+			/>
+			<WritingList
+				title="Quick Notes"
+				archive="/quick-notes"
+				entries={writing
+					.filter(({ path }) => path.startsWith("/quick-notes/"))
+					.slice(0, 3)}
+			/>
 		</GeneralWrapper>
 	);
 }

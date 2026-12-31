@@ -145,6 +145,23 @@ vi.mock("@/services/formatDate", () => ({
 }));
 
 describe("Home Page", () => {
+	it("lists recent writing by publication date with links to both archives", () => {
+		render(<Home />);
+		for (const [name, path, latest] of [
+			["Latest Articles", "/blog", "test-blog-2"],
+			["Quick Notes", "/quick-notes", "quick-note-2"],
+		]) {
+			const section = screen.queryByRole("region", { name });
+			expect(section).toBeInTheDocument();
+			expect(section?.querySelector("a")).toHaveAttribute("href", path);
+			expect(section?.querySelector("li a")).toHaveAttribute(
+				"href",
+				`${path}/${latest}`,
+			);
+			expect(section?.querySelector("time")).toHaveTextContent("Feb 2023");
+		}
+	});
+
 	it("renders the main heading", () => {
 		render(<Home />);
 		const heading = screen.getByRole("heading", { level: 1 });
