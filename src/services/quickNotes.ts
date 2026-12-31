@@ -6,6 +6,7 @@ export const quickNotesList = allQuickNotes
 		title: note.title,
 		subtitle: note.subtitle,
 		date: note.date,
+		updatedAt: note.updatedAt,
 		tags: note.tags,
 		slug: note._meta.path,
 	}))

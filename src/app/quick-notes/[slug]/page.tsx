@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { BiChevronLeft } from "react-icons/bi";
+import ArticleDates from "@/components/ArticleDates";
 import GeneralWrapper from "@/components/GeneralWrapper";
 import JsonLd from "@/components/JsonLd";
 import ShareButtonFlex from "@/components/ShareButtonFlex";
@@ -33,6 +34,8 @@ export async function generateMetadata({
 	return metadataContent({
 		title: detailNoteData.title,
 		type: "article",
+		date: detailNoteData.date,
+		updatedAt: detailNoteData.updatedAt,
 		description: detailNoteData.subtitle,
 		slug: `quick-notes/${slug}`,
 	});
@@ -52,12 +55,14 @@ const SingleNotePage = async ({ params }: DetailQuickNoteProps) => {
 					title: noteData.title,
 					description: noteData.subtitle,
 					date: noteData.date,
+					updatedAt: noteData.updatedAt,
 				})}
 			/>
 			<section className="flex flex-wrap items-end justify-between gap-4">
 				<div>
 					<h1>{noteData.title}</h1>
 					<p className="text-xl font-semibold">{noteData.subtitle}</p>
+					<ArticleDates date={noteData.date} updatedAt={noteData.updatedAt} />
 				</div>
 				<ShareButtonFlex title={noteData.title} />
 			</section>

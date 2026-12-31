@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BiChevronLeft } from "react-icons/bi";
+import ArticleDates from "@/components/ArticleDates";
 import BlogArticleContent from "@/components/BlogArticleContent";
 import ClientGiscus from "@/components/ClientGiscus";
 import GeneralWrapper from "@/components/GeneralWrapper";
@@ -12,7 +13,6 @@ import ShareButtonFlex from "@/components/ShareButtonFlex";
 import { articleImageSizes } from "@/constants/imageSizes";
 import { loadArticle } from "@/services/articleContent";
 import { blogList, getBlogBySlug } from "@/services/blogs";
-import { formatDate } from "@/services/formatDate";
 import { metadataContent } from "@/services/metadata";
 import { articleGraph } from "@/services/structuredData";
 
@@ -41,6 +41,8 @@ export async function generateMetadata({
 		description: detailBlogData.summary,
 		slug: `blog/${slug}`,
 		type: "article",
+		date: detailBlogData.date,
+		updatedAt: detailBlogData.updatedAt,
 	});
 }
 
@@ -58,6 +60,7 @@ const SingeBlogPage = async ({ params }: DetailBlogProps) => {
 					title: blogData.title,
 					description: blogData.summary,
 					date: blogData.date,
+					updatedAt: blogData.updatedAt,
 					coverImg: blogData.coverImg,
 				})}
 			/>
@@ -74,9 +77,7 @@ const SingeBlogPage = async ({ params }: DetailBlogProps) => {
 				<h1>{blogData.title}</h1>
 				<div className="flex flex-wrap items-center justify-between gap-4">
 					<div className="flex items-center gap-4">
-						<time className="font-semibold" dateTime={blogData.date}>
-							Published Date: {formatDate(blogData.date)}
-						</time>
+						<ArticleDates date={blogData.date} updatedAt={blogData.updatedAt} />
 						<span className="badge badge-neutral shadow-sm">
 							{blogData.category}
 						</span>

@@ -65,6 +65,7 @@ export const mockProjects = [
 export const mockBlogs = [
 	{
 		title: "Test Blog 1",
+		updatedAt: "2023-04-07",
 		summary: "Test summary 1",
 		coverImg: "/test-cover-1.jpg",
 		date: "2023-01-01",
@@ -110,6 +111,7 @@ export const mockQuickNotes = [
 	},
 	{
 		title: "Quick Note 2",
+		updatedAt: "2023-03-15",
 		subtitle: "Subtitle for note 2",
 		date: "2023-02-01",
 		tags: ["typescript", "nextjs"],

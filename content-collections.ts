@@ -1,6 +1,7 @@
 import { defineCollection, defineConfig } from "@content-collections/core";
 import { z } from "zod";
 import {
+	articleDatesSchema,
 	contentDateSchema,
 	externalUrlSchema,
 } from "./src/services/contentValidation";
@@ -58,11 +59,10 @@ const blogs = defineCollection({
 	name: "blogs",
 	directory: "content/blogs",
 	include: "**/*.mdx",
-	schema: z.object({
+	schema: articleDatesSchema.safeExtend({
 		title: z.string(),
 		summary: z.string(),
 		coverImg: z.string(),
-		date: contentDateSchema,
 		category: z.string(),
 		content: z.string(),
 	}),
@@ -76,10 +76,9 @@ const quickNotes = defineCollection({
 	name: "quickNotes",
 	directory: "content/quick-notes",
 	include: "**/*.mdx",
-	schema: z.object({
+	schema: articleDatesSchema.safeExtend({
 		title: z.string(),
 		subtitle: z.string(),
-		date: contentDateSchema,
 		tags: z.array(z.string()),
 		content: z.string(),
 	}),

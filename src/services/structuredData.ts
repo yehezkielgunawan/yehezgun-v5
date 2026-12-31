@@ -33,6 +33,7 @@ type Article = {
 	title: string;
 	description: string;
 	date: string;
+	updatedAt?: string;
 	coverImg?: string;
 };
 
@@ -42,6 +43,7 @@ export function articleGraph({
 	title,
 	description,
 	date,
+	updatedAt,
 	coverImg,
 }: Article) {
 	const sectionUrl = `${siteOrigin}/${section}`;
@@ -58,6 +60,7 @@ export function articleGraph({
 			headline: title,
 			description,
 			datePublished: date,
+			dateModified: updatedAt,
 			image: coverImg ? new URL(coverImg, siteOrigin).href : undefined,
 			author: person,
 		},
