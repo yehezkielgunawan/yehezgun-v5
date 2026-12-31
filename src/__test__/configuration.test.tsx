@@ -69,6 +69,13 @@ describe("Cloudflare build configuration", () => {
 		expect(openNextConfig.dangerous?.enableCacheInterception).toBe(true);
 	});
 
+	it("packages the read-only page cache before CI deploys with Wrangler", () => {
+		const { scripts } = JSON.parse(readFileSync("package.json", "utf8"));
+		expect(scripts["cloudflare:build:ci"]).toMatch(
+			/opennextjs-cloudflare build && .*opennextjs-cloudflare populateCache local/,
+		);
+	});
+
 	it("keeps deployment credentials out of OpenNext build inputs", () => {
 		const packageJson = JSON.parse(
 			readFileSync(resolve(process.cwd(), "package.json"), "utf8"),
