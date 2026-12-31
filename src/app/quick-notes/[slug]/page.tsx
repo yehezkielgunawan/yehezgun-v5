@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { BiChevronLeft } from "react-icons/bi";
-import ClientMDXContent from "@/components/ClientMDXContent";
-import { CustomTheme } from "@/components/CustomTheme";
 import GeneralWrapper from "@/components/GeneralWrapper";
 import JsonLd from "@/components/JsonLd";
 import ShareButtonFlex from "@/components/ShareButtonFlex";
+import { loadArticle } from "@/services/articleContent";
 import { metadataContent } from "@/services/metadata";
 import { getQuickNoteBySlug, quickNotesList } from "@/services/quickNotes";
 import { articleGraph } from "@/services/structuredData";
@@ -43,6 +42,7 @@ const SingleNotePage = async ({ params }: DetailQuickNoteProps) => {
 	const { slug } = await params;
 	const noteData = getQuickNoteBySlug(slug);
 	if (!noteData) notFound();
+	const Content = await loadArticle("quick-notes", slug);
 	return (
 		<GeneralWrapper>
 			<JsonLd
@@ -64,12 +64,8 @@ const SingleNotePage = async ({ params }: DetailQuickNoteProps) => {
 
 			<hr />
 
-			<section className="mt-8">
-				<ClientMDXContent
-					code={noteData.mdx}
-					components={CustomTheme}
-					placeholder={<p>Loading content...</p>}
-				/>
+			<section className="mt-8" data-article-body="true">
+				<Content />
 			</section>
 
 			<Link

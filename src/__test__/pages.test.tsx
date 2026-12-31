@@ -2,7 +2,6 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import About from "@/app/about/page";
 import BlogPage from "@/app/blog/page";
-import Loading from "@/app/loading";
 import Home from "@/app/page";
 import ProjectPage from "@/app/projects/page";
 import QuickNotesPage from "@/app/quick-notes/page";
@@ -26,14 +25,6 @@ vi.mock("@/components/BlogWrapper", () => ({
 				<article key={blog.slug}>{blog.title}</article>
 			))}
 		</div>
-	),
-}));
-
-// Mock MDXContent component
-vi.mock("@content-collections/mdx/react", () => ({
-	// biome-ignore lint/correctness/noEmptyPattern: Props destructured but unused in mock
-	MDXContent: ({}: { code: string; components: Record<string, unknown> }) => (
-		<div data-testid="mdx-content">Mocked MDX Content</div>
 	),
 }));
 
@@ -333,19 +324,5 @@ describe("Resume Page", () => {
 		render(<ResumePage />);
 		const iframe = screen.getByTitle("Resume");
 		expect(iframe).toHaveClass("h-screen w-full");
-	});
-});
-
-describe("Loading Component", () => {
-	it("renders the skeleton UI elements", () => {
-		render(<Loading />);
-		const skeletonElements = screen.getAllByTestId("skeleton");
-		expect(skeletonElements.length).toBe(3);
-	});
-
-	it("renders with correct styling", () => {
-		render(<Loading />);
-		const firstSkeleton = screen.getAllByTestId("skeleton")[0];
-		expect(firstSkeleton).toHaveClass("h-12 w-full");
 	});
 });

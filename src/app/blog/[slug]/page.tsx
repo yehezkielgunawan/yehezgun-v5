@@ -5,13 +5,12 @@ import { notFound } from "next/navigation";
 import { BiChevronLeft } from "react-icons/bi";
 import BlogArticleContent from "@/components/BlogArticleContent";
 import ClientGiscus from "@/components/ClientGiscus";
-import ClientMDXContent from "@/components/ClientMDXContent";
-import { CustomTheme } from "@/components/CustomTheme";
 import GeneralWrapper from "@/components/GeneralWrapper";
 import JsonLd from "@/components/JsonLd";
 import MermaidWrapper from "@/components/MermaidWrapper";
 import ShareButtonFlex from "@/components/ShareButtonFlex";
 import { articleImageSizes } from "@/constants/imageSizes";
+import { loadArticle } from "@/services/articleContent";
 import { blogList, getBlogBySlug } from "@/services/blogs";
 import { formatDate } from "@/services/formatDate";
 import { metadataContent } from "@/services/metadata";
@@ -49,6 +48,7 @@ const SingeBlogPage = async ({ params }: DetailBlogProps) => {
 	const { slug } = await params;
 	const blogData = getBlogBySlug(slug);
 	if (!blogData) notFound();
+	const Content = await loadArticle("blog", slug);
 	return (
 		<GeneralWrapper>
 			<JsonLd
@@ -86,11 +86,9 @@ const SingeBlogPage = async ({ params }: DetailBlogProps) => {
 			</section>
 			<hr className="mt-4" />
 			<BlogArticleContent key={slug}>
-				<ClientMDXContent
-					code={blogData.mdx}
-					components={CustomTheme}
-					placeholder={<p>Loading content...</p>}
-				/>
+				<section data-article-body="true">
+					<Content />
+				</section>
 				<MermaidWrapper />
 			</BlogArticleContent>
 			<Link

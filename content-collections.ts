@@ -1,8 +1,5 @@
 import { defineCollection, defineConfig } from "@content-collections/core";
-import { compileMDX } from "@content-collections/mdx";
-import remarkGfm from "remark-gfm";
 import { z } from "zod";
-import { contentRehypePlugins } from "./src/services/contentMdx";
 import {
 	contentDateSchema,
 	externalUrlSchema,
@@ -69,16 +66,9 @@ const blogs = defineCollection({
 		category: z.string(),
 		content: z.string(),
 	}),
-	transform: async (document, context) => {
-		const mdx = await compileMDX(context, document, {
-			rehypePlugins: contentRehypePlugins,
-			remarkPlugins: [remarkGfm],
-		});
+	transform: (document) => {
 		const { content: _, ...metadata } = document;
-		return {
-			...metadata,
-			mdx,
-		};
+		return metadata;
 	},
 });
 
@@ -93,16 +83,9 @@ const quickNotes = defineCollection({
 		tags: z.array(z.string()),
 		content: z.string(),
 	}),
-	transform: async (document, context) => {
-		const mdx = await compileMDX(context, document, {
-			rehypePlugins: contentRehypePlugins,
-			remarkPlugins: [remarkGfm],
-		});
+	transform: (document) => {
 		const { content: _, ...metadata } = document;
-		return {
-			...metadata,
-			mdx,
-		};
+		return metadata;
 	},
 });
 

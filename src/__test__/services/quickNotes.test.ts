@@ -35,7 +35,7 @@ describe("QuickNotes Service", () => {
 
 			const note = quickNotesService.getQuickNoteBySlug(testSlug);
 			expect(note).toHaveProperty("title");
-			expect(note).toHaveProperty("content");
+			expect(note?._meta.path).toBe(testSlug);
 		});
 	});
 });
