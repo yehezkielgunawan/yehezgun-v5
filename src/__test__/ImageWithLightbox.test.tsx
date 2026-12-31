@@ -1,6 +1,15 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import ImageWithLightbox from "@/components/ImageWithLightbox";
+
+it("leaves images visible without JavaScript", () => {
+	const html = renderToStaticMarkup(
+		<ImageWithLightbox src="/test.png" alt="Diagram" />,
+	);
+	expect(html).not.toContain("loading-container");
+	expect(html).not.toContain("opacity-0");
+});
 
 // Mock onLoad callback to test loading state
 let mockImageOnLoad: (() => void) | undefined;
