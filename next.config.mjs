@@ -1,4 +1,12 @@
 import { withcontentCollections } from "@content-collections/next";
+import createMDX from "@next/mdx";
+
+const withMDX = createMDX({
+	options: {
+		remarkPlugins: ["remark-frontmatter", "remark-gfm"],
+		rehypePlugins: ["rehype-slug", "rehype-autolink-headings"],
+	},
+});
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -29,4 +37,4 @@ const nextConfig = {
 			: undefined,
 };
 
-export default withcontentCollections(nextConfig);
+export default withcontentCollections(withMDX(nextConfig));

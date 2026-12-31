@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { BiChevronLeft } from "react-icons/bi";
-import ClientMDXContent from "@/components/ClientMDXContent";
-import { CustomTheme } from "@/components/CustomTheme";
+import ArticleDates from "@/components/ArticleDates";
 import GeneralWrapper from "@/components/GeneralWrapper";
 import JsonLd from "@/components/JsonLd";
 import ShareButtonFlex from "@/components/ShareButtonFlex";
+import { loadArticle } from "@/services/articleContent";
 import { metadataContent } from "@/services/metadata";
 import { getQuickNoteBySlug, quickNotesList } from "@/services/quickNotes";
 import { articleGraph } from "@/services/structuredData";
@@ -34,6 +34,8 @@ export async function generateMetadata({
 	return metadataContent({
 		title: detailNoteData.title,
 		type: "article",
+		date: detailNoteData.date,
+		updatedAt: detailNoteData.updatedAt,
 		description: detailNoteData.subtitle,
 		slug: `quick-notes/${slug}`,
 	});
@@ -43,6 +45,7 @@ const SingleNotePage = async ({ params }: DetailQuickNoteProps) => {
 	const { slug } = await params;
 	const noteData = getQuickNoteBySlug(slug);
 	if (!noteData) notFound();
+	const Content = await loadArticle("quick-notes", slug);
 	return (
 		<GeneralWrapper>
 			<JsonLd
@@ -52,24 +55,22 @@ const SingleNotePage = async ({ params }: DetailQuickNoteProps) => {
 					title: noteData.title,
 					description: noteData.subtitle,
 					date: noteData.date,
+					updatedAt: noteData.updatedAt,
 				})}
 			/>
 			<section className="flex flex-wrap items-end justify-between gap-4">
 				<div>
 					<h1>{noteData.title}</h1>
 					<p className="text-xl font-semibold">{noteData.subtitle}</p>
+					<ArticleDates date={noteData.date} updatedAt={noteData.updatedAt} />
 				</div>
 				<ShareButtonFlex title={noteData.title} />
 			</section>
 
 			<hr />
 
-			<section className="mt-8">
-				<ClientMDXContent
-					code={noteData.mdx}
-					components={CustomTheme}
-					placeholder={<p>Loading content...</p>}
-				/>
+			<section className="mt-8" data-article-body="true">
+				<Content />
 			</section>
 
 			<Link

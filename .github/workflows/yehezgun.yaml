@@ -32,5 +32,7 @@ jobs:
           NEXT_PUBLIC_REPO: ${{ secrets.NEXT_PUBLIC_REPO }}
           NEXT_PUBLIC_REPO_ID: ${{ secrets.NEXT_PUBLIC_REPO_ID }}
           NEXT_PUBLIC_CATEGORY_ID: ${{ secrets.NEXT_PUBLIC_CATEGORY_ID }}
+      - name: Check prerendered article HTML
+        run: node scripts/check-article-html.mjs
       - name: Unit Testing & Coverage
         run: pnpm test:coverage

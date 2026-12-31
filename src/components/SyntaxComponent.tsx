@@ -4,15 +4,14 @@ import { useTheme } from "next-themes";
 import {
 	type DetailedHTMLProps,
 	type HTMLAttributes,
+	lazy,
+	Suspense,
 	useState,
-	useSyncExternalStore,
 } from "react";
 import { BiCheckCircle } from "react-icons/bi";
-import SyntaxHighlighter from "react-syntax-highlighter";
-import {
-	atomOneLight,
-	nord,
-} from "react-syntax-highlighter/dist/cjs/styles/hljs";
+import useHydrated from "./useHydrated";
+
+const HighlightedCode = lazy(() => import("./HighlightedCode"));
 
 const SyntaxComponent = ({
 	props,
@@ -23,11 +22,7 @@ const SyntaxComponent = ({
 	const childrenValue = String(props.children).replace(/\n$/, "");
 	const language = props.className?.replace(/language-/, "");
 	const { theme } = useTheme();
-	const isClient = useSyncExternalStore(
-		() => () => {},
-		() => true,
-		() => false,
-	);
+	const isClient = useHydrated();
 
 	const handleCopyText = () => {
 		navigator.clipboard.writeText(childrenValue);
@@ -57,18 +52,17 @@ const SyntaxComponent = ({
 						{isCopied ? <BiCheckCircle size={16} aria-hidden="true" /> : "Copy"}
 					</button>
 				</div>
-				<SyntaxHighlighter
-					language={language}
-					style={theme === "dim" ? nord : atomOneLight}
-					showInlineLineNumbers={false}
-					className="rounded-md"
-				>
-					{String(childrenValue)}
-				</SyntaxHighlighter>
+				<Suspense fallback={<code {...props} />}>
+					<HighlightedCode
+						language={language}
+						dark={theme === "dim"}
+						code={childrenValue}
+					/>
+				</Suspense>
 			</div>
 		);
 	}
-	return null;
+	return <code {...props} />;
 };
 
 export default SyntaxComponent;

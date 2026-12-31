@@ -1,9 +1,7 @@
 import { defineCollection, defineConfig } from "@content-collections/core";
-import { compileMDX } from "@content-collections/mdx";
-import remarkGfm from "remark-gfm";
 import { z } from "zod";
-import { contentRehypePlugins } from "./src/services/contentMdx";
 import {
+	articleDatesSchema,
 	contentDateSchema,
 	externalUrlSchema,
 } from "./src/services/contentValidation";
@@ -61,24 +59,16 @@ const blogs = defineCollection({
 	name: "blogs",
 	directory: "content/blogs",
 	include: "**/*.mdx",
-	schema: z.object({
+	schema: articleDatesSchema.safeExtend({
 		title: z.string(),
 		summary: z.string(),
 		coverImg: z.string(),
-		date: contentDateSchema,
 		category: z.string(),
 		content: z.string(),
 	}),
-	transform: async (document, context) => {
-		const mdx = await compileMDX(context, document, {
-			rehypePlugins: contentRehypePlugins,
-			remarkPlugins: [remarkGfm],
-		});
+	transform: (document) => {
 		const { content: _, ...metadata } = document;
-		return {
-			...metadata,
-			mdx,
-		};
+		return metadata;
 	},
 });
 
@@ -86,23 +76,15 @@ const quickNotes = defineCollection({
 	name: "quickNotes",
 	directory: "content/quick-notes",
 	include: "**/*.mdx",
-	schema: z.object({
+	schema: articleDatesSchema.safeExtend({
 		title: z.string(),
 		subtitle: z.string(),
-		date: contentDateSchema,
 		tags: z.array(z.string()),
 		content: z.string(),
 	}),
-	transform: async (document, context) => {
-		const mdx = await compileMDX(context, document, {
-			rehypePlugins: contentRehypePlugins,
-			remarkPlugins: [remarkGfm],
-		});
+	transform: (document) => {
 		const { content: _, ...metadata } = document;
-		return {
-			...metadata,
-			mdx,
-		};
+		return metadata;
 	},
 });
 

@@ -29,7 +29,7 @@ describe("Blogs Service", () => {
 
 			const blog = blogService.getBlogBySlug(testSlug);
 			expect(blog).toHaveProperty("title");
-			expect(blog).toHaveProperty("mdx");
+			expect(blog?._meta.path).toBe(testSlug);
 		});
 
 		it("should return undefined if blog is not found", () => {

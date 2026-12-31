@@ -8,6 +8,8 @@ type OGImageProps = {
 	description: string;
 	slug?: string;
 	type?: "website" | "article";
+	date?: string;
+	updatedAt?: string;
 	index?: boolean;
 };
 
@@ -23,6 +25,8 @@ export const metadataContent = ({
 	description,
 	slug,
 	type = "website",
+	date,
+	updatedAt,
 	index = true,
 }: OGImageProps): Metadata => ({
 	metadataBase: new URL(siteOrigin),
@@ -44,6 +48,8 @@ export const metadataContent = ({
 	},
 	openGraph: {
 		type,
+		...(type === "article" && date && { publishedTime: date }),
+		...(type === "article" && updatedAt && { modifiedTime: updatedAt }),
 		siteName: "YehezGun",
 		url: slug ? `${siteOrigin}/${slug}` : siteOrigin,
 		title,

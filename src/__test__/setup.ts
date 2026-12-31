@@ -65,11 +65,11 @@ export const mockProjects = [
 export const mockBlogs = [
 	{
 		title: "Test Blog 1",
+		updatedAt: "2023-04-07",
 		summary: "Test summary 1",
 		coverImg: "/test-cover-1.jpg",
 		date: "2023-01-01",
 		category: "Development",
-		mdx: "Test content 1",
 		_meta: { path: "test-blog-1" },
 	},
 	{
@@ -78,7 +78,6 @@ export const mockBlogs = [
 		coverImg: "/test-cover-2.jpg",
 		date: "2023-02-01",
 		category: "Design",
-		mdx: "Test content 2",
 		_meta: { path: "test-blog-2" },
 	},
 ];
@@ -108,15 +107,14 @@ export const mockQuickNotes = [
 		subtitle: "Subtitle for note 1",
 		date: "2023-01-01",
 		tags: ["javascript", "react"],
-		content: "Note content 1",
 		_meta: { path: "quick-note-1" },
 	},
 	{
 		title: "Quick Note 2",
+		updatedAt: "2023-03-15",
 		subtitle: "Subtitle for note 2",
 		date: "2023-02-01",
 		tags: ["typescript", "nextjs"],
-		content: "Note content 2",
 		_meta: { path: "quick-note-2" },
 	},
 ];

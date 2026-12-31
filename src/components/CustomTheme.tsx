@@ -1,24 +1,14 @@
-"use client";
-import dynamic from "next/dynamic";
 import type {
 	AnchorHTMLAttributes,
 	DetailedHTMLProps,
 	HTMLAttributes,
 	ImgHTMLAttributes,
 } from "react";
+import ArticleTweet from "./ArticleTweet";
+import FigureComponent from "./Figure";
+import ImageWithLightbox from "./ImageWithLightbox";
+import SyntaxComponent from "./SyntaxComponent";
 
-const SyntaxComponent = dynamic(() => import("./SyntaxComponent"), {
-	ssr: false,
-});
-const ImageWithLightbox = dynamic(() => import("./ImageWithLightbox"), {
-	ssr: false,
-});
-const FigureComponent = dynamic(() => import("./Figure"), {
-	ssr: false,
-});
-const TweetEmbed = dynamic(() => import("./TweetEmbed"), {
-	ssr: false,
-});
 const normalizeImageDimension = (value: string | number | undefined) => {
 	const dimension = typeof value === "number" ? value : Number(value);
 	return Number.isFinite(dimension) && dimension > 0 ? dimension : undefined;
@@ -62,11 +52,14 @@ export const CustomTheme = {
 		/>
 	),
 	Figure: FigureComponent,
-	Tweet: TweetEmbed,
+	Tweet: ArticleTweet,
 
-	code: (
-		props: DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement>,
-	) => <SyntaxComponent props={props} />,
+	code: (props: DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement>) =>
+		!props.className || props.className.startsWith("language-mermaid") ? (
+			<code {...props} />
+		) : (
+			<SyntaxComponent props={props} />
+		),
 	pre: (
 		props: DetailedHTMLProps<HTMLAttributes<HTMLPreElement>, HTMLPreElement>,
 	) => <pre className="bg-transparent p-0">{props.children}</pre>,

@@ -11,9 +11,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
 		"/pricelist",
 		"/blog",
 		"/quick-notes",
-		...blogList.map(({ slug }) => `/blog/${slug}`),
-		...quickNotesList.map(({ slug }) => `/quick-notes/${slug}`),
 	];
 
-	return paths.map((path) => ({ url: `${siteOrigin}${path}` }));
+	return [
+		...paths.map((path) => ({ url: `${siteOrigin}${path}` })),
+		...blogList.map(({ slug, date, updatedAt }) => ({
+			url: `${siteOrigin}/blog/${slug}`,
+			lastModified: updatedAt ?? date,
+		})),
+		...quickNotesList.map(({ slug, date, updatedAt }) => ({
+			url: `${siteOrigin}/quick-notes/${slug}`,
+			lastModified: updatedAt ?? date,
+		})),
+	];
 }

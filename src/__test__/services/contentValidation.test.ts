@@ -1,10 +1,25 @@
 import { describe, expect, it } from "vitest";
 import {
+	articleDatesSchema,
 	contentDateSchema,
 	externalUrlSchema,
 } from "@/services/contentValidation";
 
 describe("content validation", () => {
+	it("accepts only valid update dates on or after publication", () => {
+		const date = "2026-03-16";
+		expect(articleDatesSchema.safeParse({ date }).success).toBe(true);
+		for (const updatedAt of [date, "2026-04-01"]) {
+			expect(articleDatesSchema.safeParse({ date, updatedAt }).success).toBe(
+				true,
+			);
+		}
+		for (const updatedAt of ["2026-03-15", "2026-04-31"]) {
+			expect(articleDatesSchema.safeParse({ date, updatedAt }).success).toBe(
+				false,
+			);
+		}
+	});
 	it("accepts zero-padded ISO calendar dates and rejects malformed dates", () => {
 		expect(contentDateSchema.safeParse("2026-03-16").success).toBe(true);
 		expect(contentDateSchema.safeParse("2026-3-16").success).toBe(false);

@@ -7,6 +7,7 @@ export const blogList = allBlogs
 		summary: post.summary,
 		coverImg: post.coverImg,
 		date: post.date,
+		updatedAt: post.updatedAt,
 		category: post.category,
 		slug: post._meta.path,
 	}))

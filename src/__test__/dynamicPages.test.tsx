@@ -47,12 +47,12 @@ vi.mock("@/components/ClientGiscus", () => ({
 	default: () => null,
 }));
 
-vi.mock("@/components/ClientMDXContent", () => ({
-	default: () => <div data-testid="mdx-content" />,
-}));
-
-vi.mock("@/components/CustomTheme", () => ({
-	CustomTheme: {},
+vi.mock("@/services/articleContent", () => ({
+	loadArticle: async (section: string, slug: string) => () => (
+		<p>
+			{section}/{slug}
+		</p>
+	),
 }));
 
 vi.mock("@/components/GeneralWrapper", () => ({
@@ -73,7 +73,6 @@ const blog = {
 	coverImg: "/cover.png",
 	date: "2026-01-01",
 	category: "Testing",
-	mdx: "blog content",
 };
 
 const note = {
@@ -81,7 +80,6 @@ const note = {
 	subtitle: "A note subtitle",
 	date: "2026-01-01",
 	tags: ["testing"],
-	mdx: "note content",
 };
 
 describe("dynamic content routes", () => {
@@ -168,6 +166,38 @@ describe("dynamic content routes", () => {
 		expect(graph()[1].itemListElement[1].name).toBe("Quick Notes");
 	});
 
+	it.each([
+		[blog, mocks.getBlogBySlug, generateBlogMetadata, BlogPage],
+		[note, mocks.getQuickNoteBySlug, generateQuickNoteMetadata, QuickNotePage],
+	] as const)(
+		"keeps Open Graph, structured data and visible dates consistent for $title",
+		async (entry, lookup, metadata, page) => {
+			const props = { params: Promise.resolve({ slug: "example" }) };
+			lookup.mockReturnValue({ ...entry, updatedAt: "2026-02-04" });
+			expect((await metadata(props)).openGraph).toMatchObject({
+				publishedTime: "2026-01-01",
+				modifiedTime: "2026-02-04",
+			});
+			const { container, rerender } = render(await page(props));
+			const post = () =>
+				JSON.parse(
+					container.querySelector('script[type="application/ld+json"]')
+						?.textContent ?? "{}",
+				)["@graph"][0];
+			expect(post().dateModified).toBe("2026-02-04");
+			expect(
+				container.querySelector('time[datetime="2026-02-04"]'),
+			).toHaveTextContent(/updated/i);
+			lookup.mockReturnValue(entry);
+			rerender(await page(props));
+			expect(post()).not.toHaveProperty("dateModified");
+			expect((await metadata(props)).openGraph).not.toHaveProperty(
+				"modifiedTime",
+			);
+			expect(screen.queryByText(/updated/i)).toBeNull();
+		},
+	);
+
 	it("renders a known blog and quick note", async () => {
 		mocks.getBlogBySlug.mockReturnValue(blog);
 		mocks.getQuickNoteBySlug.mockReturnValue(note);
@@ -187,6 +217,8 @@ describe("dynamic content routes", () => {
 			screen.getByRole("heading", { name: "First Note" }),
 		).toBeInTheDocument();
 		expect(screen.getAllByRole("heading")).toHaveLength(2);
+		expect(screen.getByText("blog/first-blog")).toBeInTheDocument();
+		expect(screen.getByText("quick-notes/first-note")).toBeInTheDocument();
 	});
 
 	it("returns a 404 signal for unknown blog and quick-note slugs", async () => {

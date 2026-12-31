@@ -10,6 +10,7 @@ import "yet-another-react-lightbox/plugins/counter.css";
 import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails";
 import "yet-another-react-lightbox/plugins/thumbnails.css";
 import Zoom from "yet-another-react-lightbox/plugins/zoom";
+import useHydrated from "./useHydrated";
 
 interface ImageWithLightboxProps {
 	src: string;
@@ -30,6 +31,7 @@ const ImageWithLightbox = ({
 }: ImageWithLightboxProps) => {
 	const [open, setOpen] = useState(false);
 	const [isLoaded, setIsLoaded] = useState(false);
+	const loading = useHydrated() && !isLoaded;
 	const [hasError, setHasError] = useState(false);
 	const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -45,7 +47,7 @@ const ImageWithLightbox = ({
 				href={src}
 				target="_blank"
 				rel="noreferrer"
-				className="my-4 inline-flex rounded-lg border border-base-300 px-4 py-3 text-base-content/70 text-sm no-underline hover:bg-base-200"
+				className="border-base-300 text-base-content/70 hover:bg-base-200 my-4 inline-flex rounded-lg border px-4 py-3 text-sm no-underline"
 			>
 				Image unavailable{" "}
 				<span className="ml-1 underline">(open original image)</span>
@@ -60,7 +62,7 @@ const ImageWithLightbox = ({
 				type="button"
 				onClick={handleOpen}
 				className={clsx(
-					"group mx-auto my-6 block max-w-full border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4",
+					"group focus-visible:outline-primary mx-auto my-6 block max-w-full border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-4",
 					className,
 				)}
 				aria-label={`View larger image: ${alt || "article image"}`}
@@ -75,18 +77,16 @@ const ImageWithLightbox = ({
 						loading="lazy"
 						onLoad={() => setIsLoaded(true)}
 						onError={() => setHasError(true)}
-						placeholder="blur"
-						blurDataURL="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Crect width='100%25' height='100%25' fill='%23f3f4f6'/%3E%3C/svg%3E"
 						className={clsx(
 							"block h-auto w-auto max-w-full rounded-lg object-contain shadow-sm transition-shadow group-hover:shadow-md",
-							isLoaded ? "opacity-100" : "opacity-0",
+							loading ? "opacity-0" : "opacity-100",
 						)}
 						style={{ width: "auto", height: "auto", maxWidth: "100%" }}
 						sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 960px"
 					/>
-					{!isLoaded && (
+					{loading && (
 						<span
-							className="absolute inset-0 flex min-h-36 items-center justify-center rounded-lg bg-base-200"
+							className="bg-base-200 absolute inset-0 flex min-h-36 items-center justify-center rounded-lg"
 							data-testid="loading-container"
 							role="status"
 						>
