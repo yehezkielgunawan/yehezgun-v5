@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.8.0](https://github.com/yehezkielgunawan/yehezgun-v5/compare/v1.7.0...v1.8.0) (2026-12-31)
+
+
+### Features
+
+* **content:** classify blog posts and validate optional related paths ([5ae0c6c](https://github.com/yehezkielgunawan/yehezgun-v5/commit/5ae0c6c71ef0a4c1189105641bde38101da09401))
+* **content:** rank posts and quick notes by shared topics and editorial picks ([d7b61be](https://github.com/yehezkielgunawan/yehezgun-v5/commit/d7b61be305c38ba1a6383cca27abe42ebf21d949))
+* **home:** list the three latest articles and quick notes below projects ([279012a](https://github.com/yehezkielgunawan/yehezgun-v5/commit/279012ae4d7afbd6086489320f715216c3f44e9f))
+* **rss:** publish a static combined feed with autodiscovery and a footer link ([a24cd35](https://github.com/yehezkielgunawan/yehezgun-v5/commit/a24cd357fc8ffed45faf39f0f1367fcfd0d777e3))
+* **writing:** show compact related reading links on posts and notes ([c6f75b4](https://github.com/yehezkielgunawan/yehezgun-v5/commit/c6f75b4a4dad3f00c5e9f962695632ec47b8d899))
+
 ## [1.7.0](https://github.com/yehezkielgunawan/yehezgun-v5/compare/v1.6.0...v1.7.0) (2026-12-31)
 
 
