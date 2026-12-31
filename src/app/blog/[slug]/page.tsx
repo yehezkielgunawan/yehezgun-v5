@@ -10,11 +10,13 @@ import GeneralWrapper from "@/components/GeneralWrapper";
 import JsonLd from "@/components/JsonLd";
 import MermaidWrapper from "@/components/MermaidWrapper";
 import ShareButtonFlex from "@/components/ShareButtonFlex";
+import WritingList from "@/components/WritingList";
 import { articleImageSizes } from "@/constants/imageSizes";
 import { loadArticle } from "@/services/articleContent";
 import { blogList, getBlogBySlug } from "@/services/blogs";
 import { metadataContent } from "@/services/metadata";
 import { articleGraph } from "@/services/structuredData";
+import { getRelated } from "@/services/writing";
 
 type DetailBlogProps = {
 	params: Promise<{
@@ -92,6 +94,10 @@ const SingeBlogPage = async ({ params }: DetailBlogProps) => {
 				</section>
 				<MermaidWrapper />
 			</BlogArticleContent>
+			<WritingList
+				title="Related reading"
+				entries={getRelated(`/blog/${slug}`)}
+			/>
 			<Link
 				href="/blog"
 				className="btn btn-neutral mt-8 flex w-full items-center rounded-lg"

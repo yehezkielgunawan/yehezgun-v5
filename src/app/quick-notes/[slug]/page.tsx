@@ -6,10 +6,12 @@ import ArticleDates from "@/components/ArticleDates";
 import GeneralWrapper from "@/components/GeneralWrapper";
 import JsonLd from "@/components/JsonLd";
 import ShareButtonFlex from "@/components/ShareButtonFlex";
+import WritingList from "@/components/WritingList";
 import { loadArticle } from "@/services/articleContent";
 import { metadataContent } from "@/services/metadata";
 import { getQuickNoteBySlug, quickNotesList } from "@/services/quickNotes";
 import { articleGraph } from "@/services/structuredData";
+import { getRelated } from "@/services/writing";
 
 type DetailQuickNoteProps = {
 	params: Promise<{
@@ -73,6 +75,10 @@ const SingleNotePage = async ({ params }: DetailQuickNoteProps) => {
 				<Content />
 			</section>
 
+			<WritingList
+				title="Related reading"
+				entries={getRelated(`/quick-notes/${slug}`)}
+			/>
 			<Link
 				href="/quick-notes"
 				className="btn btn-neutral mt-8 w-full flex-items-center rounded-lg"
