@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.7.0](https://github.com/yehezkielgunawan/yehezgun-v5/compare/v1.6.0...v1.7.0) (2026-12-31)
+
+
+### Features
+
+* **mdx:** keep code, images and tweet links readable before hydration ([2cd276c](https://github.com/yehezkielgunawan/yehezgun-v5/commit/2cd276c14b7de5b547951b5a04cb6daf44b9027b))
+* **seo:** prerender MDX modules and verify visible article HTML in CI ([cceb1f3](https://github.com/yehezkielgunawan/yehezgun-v5/commit/cceb1f307e9d2c98491704c6f5d72689918c03ef))
+* **seo:** validate and publish article dates across pages, metadata and sitemap ([58b90bb](https://github.com/yehezkielgunawan/yehezgun-v5/commit/58b90bb97ba54bef4730b8a7cbe2da523c0e5f23))
+
+
+### Fixes and Updates
+
+* **cloudflare:** package prerendered cache assets before Wrangler deployment ([364ecdd](https://github.com/yehezkielgunawan/yehezgun-v5/commit/364ecdd98063195f2d3aaf0f464f645c2e4948f6))
+
 ## [1.6.0](https://github.com/yehezkielgunawan/yehezgun-v5/compare/v1.5.0...v1.6.0) (2026-12-30)
 
 
